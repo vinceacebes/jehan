@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Animation</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif; /* simpler font */
+      overflow: hidden;
+    }
+
+    .text {
+      font-size: 5em;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+      position: absolute;
+      text-align: center;
+      text-shadow: 0 0 20px pink, 0 0 40px red;
+      animation: glow 2s infinite alternate;
+    }
+
+    .show {
+      opacity: 1;
+    }
+
+    .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('jehan.jpg') no-repeat center center/cover;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+
+    .background.show {
+      opacity: 1;
+    }
+
+    /* Heart animation */
+    .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: float 6s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 10px;
+      top: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-250px) rotate(45deg); opacity: 0; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px pink, 0 0 20px red; }
+      to { text-shadow: 0 0 30px hotpink, 0 0 60px crimson; }
+    }
+  </style>
+</head>
+<body>
+  <div id="love" class="text">LOVE</div>
+  <div id="ganda" class="text">ANG GANDA MO</div>
+  <div id="bg" class="background"></div>
+
+  <script>
+    const love = document.getElementById('love');
+    const ganda = document.getElementById('ganda');
+    const bg = document.getElementById('bg');
+
+    // Show LOVE immediately
+    love.classList.add('show');
+
+    // Generate floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    const heartInterval = setInterval(createHeart, 300);
+
+    // After 5 seconds, switch to ANG GANDA MO with background
+    setTimeout(() => {
+      love.classList.remove('show');
+      ganda.classList.add('show');
+      bg.classList.add('show');
+      clearInterval(heartInterval);
+    }, 5000);
+  </script>
+</body>
+</html>
